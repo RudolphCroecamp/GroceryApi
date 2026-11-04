@@ -55,6 +55,13 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+
+using var scope = app.Services.CreateScope();
+var MainDb = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+MainDb.Database.Migrate();//create and add migrations to db
+
+
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

@@ -130,3 +130,4 @@ C:\Coding Projects\GroceryApi\GroceryApi\bin\Debug\net10.0\Microsoft.IdentityMod
 C:\Coding Projects\GroceryApi\GroceryApi\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 C:\Coding Projects\GroceryApi\GroceryApi\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
 C:\Coding Projects\GroceryApi\GroceryApi\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Coding Projects\GroceryApi\GroceryApi\obj\Debug\net10.0\GroceryApi.sourcelink.json
