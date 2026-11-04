@@ -1,0 +1,87 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Coding Projects\\GroceryApi\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\entities\\models\\retaileroffer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\entities\\models\\retaileroffer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\entities\\models\\masterproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\entities\\models\\masterproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 1676,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RetailerOffer.cs",
+              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Entities\\Models\\RetailerOffer.cs",
+              "RelativeDocumentMoniker": "GroceryApi\\Entities\\Models\\RetailerOffer.cs",
+              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Entities\\Models\\RetailerOffer.cs",
+              "RelativeToolTip": "GroceryApi\\Entities\\Models\\RetailerOffer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-04T07:42:20.73Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MasterProduct.cs",
+              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Entities\\Models\\MasterProduct.cs",
+              "RelativeDocumentMoniker": "GroceryApi\\Entities\\Models\\MasterProduct.cs",
+              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Entities\\Models\\MasterProduct.cs",
+              "RelativeToolTip": "GroceryApi\\Entities\\Models\\MasterProduct.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-04T07:21:33.989Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{4a9b7e51-aa16-11d0-a8c5-00a0c921a4d2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{004be353-6879-467c-9d1e-9ac23cdf6d49}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "GroceryApi\\Controllers\\ProductsController.cs",
+              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "GroceryApi\\Controllers\\ProductsController.cs",
+              "ViewState": "AgIAALwAAAAAAAAAAAAzwNQAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T12:34:28.879Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
