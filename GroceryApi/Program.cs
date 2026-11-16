@@ -58,7 +58,7 @@ var app = builder.Build();
 
 using var scope = app.Services.CreateScope();
 var MainDb = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-MainDb.Database.Migrate();//create and add migrations to db
+//MainDb.Database.Migrate();//create and add migrations to db
 
 
 
