@@ -8,14 +8,14 @@ services:
     restart: always
     environment:
       POSTGRES_DB: scrapies
-      POSTGRES_USER: postgres
+      POSTGRES_USER: dbuser
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d scrapies"]
+      test: ["CMD-SHELL", "pg_isready -U dbuser -d scrapies"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -32,7 +32,7 @@ services:
       - "8081:8081"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=scrapies;Username=postgres;Password=${POSTGRES_PASSWORD}
+      - ConnectionStrings__DefaultConnection=Host=dbuser;Port=5432;Database=scrapies;Username=postgres;Password=${POSTGRES_PASSWORD}
     depends_on:
       postgres:
         condition: service_healthy
