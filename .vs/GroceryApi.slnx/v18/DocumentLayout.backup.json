@@ -30,8 +30,23 @@
       "DocumentGroups": [
         {
           "DockedWidth": 1676,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Program.cs",
+              "RelativeDocumentMoniker": "GroceryApi\\Program.cs",
+              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Program.cs",
+              "RelativeToolTip": "GroceryApi\\Program.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAuwDMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-04T08:41:04.356Z",
+              "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{4a9b7e51-aa16-11d0-a8c5-00a0c921a4d2}"
@@ -50,29 +65,17 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Program.cs",
-              "RelativeDocumentMoniker": "GroceryApi\\Program.cs",
-              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Program.cs",
-              "RelativeToolTip": "GroceryApi\\Program.cs",
-              "ViewState": "AgIAABsAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-04T08:41:04.356Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "GroceryApi\\Data\\AppDbContext.cs",
               "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Data\\AppDbContext.cs",
               "RelativeToolTip": "GroceryApi\\Data\\AppDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA9wAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-04T08:40:07.287Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -84,7 +87,8 @@
               "RelativeToolTip": "GroceryApi\\Entities\\Models\\RetailerOffer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-04T07:42:20.73Z"
+              "WhenOpened": "2026-11-04T07:42:20.73Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -96,7 +100,8 @@
               "RelativeToolTip": "GroceryApi\\Entities\\Models\\MasterProduct.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-04T07:21:33.989Z"
+              "WhenOpened": "2026-11-04T07:21:33.989Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -106,10 +111,11 @@
               "RelativeDocumentMoniker": "GroceryApi\\Controllers\\ProductsController.cs",
               "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Controllers\\ProductsController.cs",
               "RelativeToolTip": "GroceryApi\\Controllers\\ProductsController.cs",
-              "ViewState": "AgIAAMYAAAAAAAAAAAAAANQAAAAsAAAAAAAAAA==",
+              "ViewState": "AgIAACwAAAAAAAAAAAAwwAcAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-25T12:34:28.879Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }
