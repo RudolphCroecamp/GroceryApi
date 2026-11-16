@@ -13,8 +13,8 @@ import {
 } from 'lucide-react';
 import Toast from '../components/Toast';
 
-const API_BASE_URL = 'http://localhost:8080/api/products';
-const CART_API_URL = 'http://localhost:8080/api/cart';
+const API_BASE_URL = 'https://groceryapi-wclu.onrender.com/api/products';
+const CART_API_URL = 'https://groceryapi-wclu.onrender.com/api/cart';
 
 // Retailer badge colors
 const STORE_COLORS = {

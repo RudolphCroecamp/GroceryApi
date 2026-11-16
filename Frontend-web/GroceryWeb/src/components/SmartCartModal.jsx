@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ShoppingCart, X, Trash2, ArrowRight, AlertCircle } from 'lucide-react';
 import Toast from './Toast';
 
-const API_BASE_URL = 'http://localhost:8080/api/cart';
+const API_BASE_URL = 'https://groceryapi-wclu.onrender.com/api/cart';
 
 export default function SmartCartModal({ isOpen, onClose, token }) {
   const [cartData, setCartData] = useState(null);

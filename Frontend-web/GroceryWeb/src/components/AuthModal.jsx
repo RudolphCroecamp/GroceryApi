@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, Mail, Lock, User, LogIn, UserPlus, AlertCircle, CheckCircle2 } from 'lucide-react';
 
-const API_AUTH_URL = 'http://localhost:8080/api/auth'; // Update to match your API host/port
+const API_AUTH_URL = 'https://groceryapi-wclu.onrender.com/api/auth'; // Update to match your API host/port
 
 export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
   const [isSignUp, setIsSignUp] = useState(false); // Toggle between Login & Register

@@ -13,7 +13,7 @@ import {
   X 
 } from 'lucide-react';
 
-const API_BASE_URL = 'http://localhost:8080/api/basket/optimize';
+const API_BASE_URL = 'https://groceryapi-wclu.onrender.com/api/basket/optimize';
 
 // Retailer accent themes
 const STORE_STYLES = {
