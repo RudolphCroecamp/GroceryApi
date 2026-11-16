@@ -18,7 +18,7 @@ import {
 import SmartCartModal from '../components/SmartCartModal.jsx';
 import Toast from '../components/Toast';
 
-const API_BASE_URL = 'http://localhost:8080/api/products';
+const API_BASE_URL = 'https://groceryapi-wclu.onrender.com/api/products';
 const API_CATEGORIES_URL = 'http://localhost:8080/api/categories';
 const API_BRANDS_URL = 'http://localhost:8080/api/brands';
 
