@@ -18,9 +18,17 @@ import {
 import SmartCartModal from '../components/SmartCartModal.jsx';
 import Toast from '../components/Toast';
 
-const API_BASE_URL = 'https://groceryapi-wclu.onrender.com/api/products';
-const API_CATEGORIES_URL = 'https://groceryapi-wclu.onrender.com/api/categories';
-const API_BRANDS_URL = 'https://groceryapi-wclu.onrender.com/api/brands';
+// const API_BASE_URL = 'https://groceryapi-wclu.onrender.com/api/products';
+// const API_CATEGORIES_URL = 'https://groceryapi-wclu.onrender.com/api/categories';
+// const API_BRANDS_URL = 'https://groceryapi-wclu.onrender.com/api/brands';
+
+import API_BASE_URL_main from '../config';
+
+const API_BASE_URL = `${API_BASE_URL_main}/api/products`
+const API_CATEGORIES_URL = `${API_BASE_URL_main}/api/products/categories`;
+const API_BRANDS_URL = `${API_BASE_URL_main}/api/products/brands`;
+
+import GroceryAssistant from '../components/GroceryAssistant.jsx';
 
 const STORE_COLORS = {
   TAKEALOT: 'bg-blue-500',
@@ -211,7 +219,7 @@ export default function ProductComparisonPage() {
     }
 
     try {
-      const res = await fetch('https://groceryapi-wclu.onrender.com/api/cart', {
+      const res = await fetch(`${API_BASE_URL_main}/api/cart`, {
         headers: { Authorization: `Bearer ${userToken}` }
       });
 
@@ -246,7 +254,7 @@ export default function ProductComparisonPage() {
 
     if (existingCartItemId) {
       try {
-        const res = await fetch(`https://groceryapi-wclu.onrender.com/api/cart/${existingCartItemId}`, {
+        const res = await fetch(`${API_BASE_URL_main}/api/cart/${existingCartItemId}`, {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${userToken}` }
         });
@@ -264,7 +272,7 @@ export default function ProductComparisonPage() {
       }
     } else {
       try {
-        const res = await fetch('https://groceryapi-wclu.onrender.com/api/cart/add', {
+        const res = await fetch(`${API_BASE_URL_main}/api/cart/add`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -307,6 +315,8 @@ export default function ProductComparisonPage() {
         <p className="text-gray-600 mt-1">
           Compare live prices across Takealot, Checkers, Shoprite, Pick n Pay, and Woolworths.
         </p>
+
+        <GroceryAssistant productSearch={searchInput} />
       </div>
 
       {/* Filter Panel */}

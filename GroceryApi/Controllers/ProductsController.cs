@@ -136,7 +136,7 @@ public class ProductsController : ControllerBase
     /// Returns available categories and subcategories for UI filter navigation.
     /// Route: GET /api/categories
     /// </summary>
-    [HttpGet("/api/categories")]
+    [HttpGet("categories")]
     public async Task<IActionResult> GetCategories()
     {
         var categories = await _context.MasterProducts
@@ -162,7 +162,7 @@ public class ProductsController : ControllerBase
     /// Returns available brands and their product counts for UI filter dropdowns.
     /// Route: GET /api/brands
     /// </summary>
-    [HttpGet("/api/brands")]
+    [HttpGet("brands")]
     public async Task<IActionResult> GetBrands()
     {
         var brands = await _context.MasterProducts

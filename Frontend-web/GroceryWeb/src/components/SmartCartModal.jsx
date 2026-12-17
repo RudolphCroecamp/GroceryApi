@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { ShoppingCart, X, Trash2, ArrowRight, AlertCircle } from 'lucide-react';
 import Toast from './Toast';
 
-const API_BASE_URL = 'https://groceryapi-wclu.onrender.com/api/cart';
+// const API_BASE_URL = 'https://groceryapi-wclu.onrender.com/api/cart';
+
+import API_BASE_URL from '../config';
 
 export default function SmartCartModal({ isOpen, onClose, token }) {
   const [cartData, setCartData] = useState(null);
@@ -21,7 +23,7 @@ export default function SmartCartModal({ isOpen, onClose, token }) {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(API_BASE_URL, {
+      const res = await fetch(`${API_BASE_URL}/api/cart`, {
         headers: { Authorization: `Bearer ${authToken}` }
       });
 
@@ -47,7 +49,7 @@ export default function SmartCartModal({ isOpen, onClose, token }) {
     if (!authToken) return;
 
     try {
-      const res = await fetch(`${API_BASE_URL}/${cartItemId}`, {
+      const res = await fetch(`${API_BASE_URL}/api/cart/${cartItemId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${authToken}` }
       });

@@ -13,6 +13,70 @@
     }
   ],
   "paths": {
+    "/api/ai/ask": {
+      "post": {
+        "tags": [
+          "Ai"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ai/grocery-assistant": {
+      "post": {
+        "tags": [
+          "Ai"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Auth/register": {
       "post": {
         "tags": [
@@ -77,10 +141,10 @@
         }
       }
     },
-    "/api/Basket/optimize": {
+    "/api/basket/optimize": {
       "get": {
         "tags": [
-          "Basket"
+          "BasketOptimizer"
         ],
         "parameters": [
           {
@@ -95,28 +159,19 @@
               "format": "double",
               "default": 35
             }
+          },
+          {
+            "name": "isPickup",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/MultiStoreOptimizationResult"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MultiStoreOptimizationResult"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MultiStoreOptimizationResult"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       }
@@ -235,66 +290,88 @@
         }
       }
     },
-    "/api/Products": {
+    "/api/products": {
       "get": {
         "tags": [
           "Products"
         ],
         "parameters": [
           {
-            "name": "Query",
+            "name": "query",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Source",
+            "name": "category",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Category",
+            "name": "subCategory",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "OnSale",
+            "name": "brand",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minPrice",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "maxPrice",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "onSale",
             "in": "query",
             "schema": {
               "type": "boolean"
             }
           },
           {
-            "name": "MinPrice",
+            "name": "sortBy",
             "in": "query",
             "schema": {
-              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
-              "format": "double"
+              "type": "string",
+              "default": "price_asc"
             }
           },
           {
-            "name": "MaxPrice",
-            "in": "query",
-            "schema": {
-              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-              "type": [
-                "number",
-                "string"
-              ],
-              "format": "double"
-            }
-          },
-          {
-            "name": "PageNumber",
+            "name": "pageNumber",
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -302,11 +379,12 @@
                 "integer",
                 "string"
               ],
-              "format": "int32"
+              "format": "int32",
+              "default": 1
             }
           },
           {
-            "name": "PageSize",
+            "name": "pageSize",
             "in": "query",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -314,97 +392,61 @@
                 "integer",
                 "string"
               ],
-              "format": "int32"
+              "format": "int32",
+              "default": 12
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/PagedResultOfProductDto"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PagedResultOfProductDto"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PagedResultOfProductDto"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       }
     },
-    "/api/Products/{source}/{sourceItemId}": {
+    "/api/products/categories": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/products/brands": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/products/{id}": {
       "get": {
         "tags": [
           "Products"
         ],
         "parameters": [
           {
-            "name": "source",
+            "name": "id",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sourceItemId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "uuid"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Product"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Product"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Product"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       }
@@ -424,7 +466,20 @@
           }
         }
       },
-      "JsonElement": { },
+      "AiRequest": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "productSearch": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "LoginDto": {
         "required": [
           "email",
@@ -437,472 +492,6 @@
           },
           "password": {
             "type": "string"
-          }
-        }
-      },
-      "MultiStoreOptimizationResult": {
-        "required": [
-          "storeSplits",
-          "optimizedTotalCost",
-          "baselineSingleStoreCost",
-          "totalSavings",
-          "totalItemsCount",
-          "bestSingleStore"
-        ],
-        "type": "object",
-        "properties": {
-          "storeSplits": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StoreBasketRecommendation"
-            }
-          },
-          "optimizedTotalCost": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "baselineSingleStoreCost": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "totalSavings": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "totalItemsCount": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "bestSingleStore": {
-            "$ref": "#/components/schemas/SingleStoreOption"
-          }
-        }
-      },
-      "PagedResultOfProductDto": {
-        "required": [
-          "items",
-          "pageNumber",
-          "pageSize",
-          "totalRecords",
-          "totalPages"
-        ],
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProductDto"
-            }
-          },
-          "pageNumber": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "pageSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "totalRecords": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "totalPages": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          }
-        }
-      },
-      "ProblemDetails": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "title": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "status": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "detail": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "instance": {
-            "type": [
-              "null",
-              "string"
-            ]
-          }
-        }
-      },
-      "Product": {
-        "required": [
-          "recordId",
-          "source",
-          "sourceItemId",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "recordId": {
-            "type": "string"
-          },
-          "source": {
-            "type": "string"
-          },
-          "sourceItemId": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "brand": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "description": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "category": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "price": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "currency": {
-            "type": "string"
-          },
-          "originalPrice": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "onSale": {
-            "type": [
-              "null",
-              "boolean"
-            ]
-          },
-          "saleStatusSource": {
-            "type": [
-              "null",
-              "boolean"
-            ]
-          },
-          "discountPercentage": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "inStock": {
-            "type": [
-              "null",
-              "boolean"
-            ]
-          },
-          "stockStatus": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "rating": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "reviewCount": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "productUrl": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "imageUrls": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/JsonElement"
-          },
-          "storeIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "deliveryInfo": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/JsonElement"
-              }
-            ]
-          },
-          "rawData": {
-            "$ref": "#/components/schemas/JsonElement"
-          },
-          "sourceFile": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "unitQuantity": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "unitType": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "packCount": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "pricePerBaseUnit": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
-            "format": "double"
-          }
-        }
-      },
-      "ProductDto": {
-        "required": [
-          "recordId",
-          "source",
-          "sourceItemId",
-          "name",
-          "brand",
-          "description",
-          "category",
-          "price",
-          "currency",
-          "originalPrice",
-          "onSale",
-          "discountPercentage",
-          "inStock",
-          "stockStatus",
-          "rating",
-          "reviewCount",
-          "productUrl",
-          "imageUrls"
-        ],
-        "type": "object",
-        "properties": {
-          "recordId": {
-            "type": "string"
-          },
-          "source": {
-            "type": "string"
-          },
-          "sourceItemId": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "brand": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "description": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "category": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "price": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "currency": {
-            "type": "string"
-          },
-          "originalPrice": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "onSale": {
-            "type": [
-              "null",
-              "boolean"
-            ]
-          },
-          "discountPercentage": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "inStock": {
-            "type": [
-              "null",
-              "boolean"
-            ]
-          },
-          "stockStatus": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "rating": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "reviewCount": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "null",
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "productUrl": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "imageUrls": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           }
         }
       },
@@ -927,186 +516,18 @@
             ]
           }
         }
-      },
-      "SingleStoreOption": {
-        "required": [
-          "storeName",
-          "totalCost",
-          "itemsAvailableCount",
-          "itemsMissingCount",
-          "missingItemNames"
-        ],
-        "type": "object",
-        "properties": {
-          "storeName": {
-            "type": "string"
-          },
-          "totalCost": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "itemsAvailableCount": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "itemsMissingCount": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "missingItemNames": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "StoreBasketItem": {
-        "required": [
-          "productSourceItemId",
-          "name",
-          "brand",
-          "price",
-          "unitQuantity",
-          "unitType",
-          "packCount",
-          "pricePerBaseUnit",
-          "onSale",
-          "originalPrice"
-        ],
-        "type": "object",
-        "properties": {
-          "productSourceItemId": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "brand": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "price": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "unitQuantity": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "unitType": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "packCount": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "pricePerBaseUnit": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "onSale": {
-            "type": "boolean"
-          },
-          "originalPrice": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "null",
-              "number",
-              "string"
-            ],
-            "format": "double"
-          }
-        }
-      },
-      "StoreBasketRecommendation": {
-        "required": [
-          "storeName",
-          "itemsToBuy",
-          "subtotal",
-          "estimatedDeliveryFee",
-          "total"
-        ],
-        "type": "object",
-        "properties": {
-          "storeName": {
-            "type": "string"
-          },
-          "itemsToBuy": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StoreBasketItem"
-            }
-          },
-          "subtotal": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "estimatedDeliveryFee": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
-            "format": "double"
-          },
-          "total": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
-            "type": [
-              "number",
-              "string"
-            ],
-            "format": "double"
-          }
-        }
       }
     }
   },
   "tags": [
     {
+      "name": "Ai"
+    },
+    {
       "name": "Auth"
     },
     {
-      "name": "Basket"
+      "name": "BasketOptimizer"
     },
     {
       "name": "Cart"

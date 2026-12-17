@@ -10,18 +10,18 @@ using Npgsql;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add Database Context
-// var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-var connectionStringBuilder = new NpgsqlConnectionStringBuilder
-{
-    Host = builder.Configuration["DB_HOST"],
-    Port = 5432,
-    Database = builder.Configuration["DB_NAME"],
-    Username = builder.Configuration["DB_USER"],
-    Password = builder.Configuration["DB_PASSWORD"],
-    SslMode = SslMode.Require
-};
 
-var connectionString = connectionStringBuilder.ConnectionString;
+
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Database connection string 'DefaultConnection' is missing."
+    );
+}
+
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
@@ -46,6 +46,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
 
+builder.Services.AddHttpClient<OllamaService>();
+builder.Services.AddScoped<ProductService>();
+
 // Register Background Alert Service
 builder.Services.AddHostedService<PriceAlertBackgroundService>();
 
@@ -66,12 +69,16 @@ builder.Services.AddCors(options =>
     });
 });
 
+
+
 var app = builder.Build();
 
 
 using var scope = app.Services.CreateScope();
 var MainDb = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 MainDb.Database.Migrate();//create and add migrations to db
+
+
 
 
 

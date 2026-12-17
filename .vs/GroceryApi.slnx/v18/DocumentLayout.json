@@ -7,20 +7,28 @@
       "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\entities\\models\\retaileroffer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\entities\\models\\retaileroffer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\entities\\models\\masterproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\entities\\models\\masterproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\controllers\\aicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\controllers\\aicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|c:\\coding projects\\groceryapi\\groceryapi\\services\\ollamaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CE34B739-DF51-F983-95C1-E2B084B3E45B}|GroceryApi\\GroceryApi.csproj|solutionrelative:groceryapi\\services\\ollamaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -40,10 +48,24 @@
               "RelativeDocumentMoniker": "GroceryApi\\Program.cs",
               "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Program.cs",
               "RelativeToolTip": "GroceryApi\\Program.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAuwDMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-04T08:41:04.356Z",
               "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\appsettings.json",
+              "RelativeDocumentMoniker": "GroceryApi\\appsettings.json",
+              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\appsettings.json",
+              "RelativeToolTip": "GroceryApi\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAClAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-17T10:20:40.641Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
@@ -65,56 +87,70 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AppDbContext.cs",
-              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Data\\AppDbContext.cs",
-              "RelativeDocumentMoniker": "GroceryApi\\Data\\AppDbContext.cs",
-              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Data\\AppDbContext.cs",
-              "RelativeToolTip": "GroceryApi\\Data\\AppDbContext.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAA9wAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "GroceryApi\\Controllers\\CartController.cs",
+              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Controllers\\CartController.cs",
+              "RelativeToolTip": "GroceryApi\\Controllers\\CartController.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-04T08:40:07.287Z",
+              "WhenOpened": "2026-12-07T09:23:22.802Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "RetailerOffer.cs",
-              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Entities\\Models\\RetailerOffer.cs",
-              "RelativeDocumentMoniker": "GroceryApi\\Entities\\Models\\RetailerOffer.cs",
-              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Entities\\Models\\RetailerOffer.cs",
-              "RelativeToolTip": "GroceryApi\\Entities\\Models\\RetailerOffer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-04T07:42:20.73Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "MasterProduct.cs",
-              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Entities\\Models\\MasterProduct.cs",
-              "RelativeDocumentMoniker": "GroceryApi\\Entities\\Models\\MasterProduct.cs",
-              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Entities\\Models\\MasterProduct.cs",
-              "RelativeToolTip": "GroceryApi\\Entities\\Models\\MasterProduct.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-04T07:21:33.989Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
               "Title": "ProductsController.cs",
               "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Controllers\\ProductsController.cs",
               "RelativeDocumentMoniker": "GroceryApi\\Controllers\\ProductsController.cs",
               "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Controllers\\ProductsController.cs",
               "RelativeToolTip": "GroceryApi\\Controllers\\ProductsController.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAAwwAcAAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAwwAgAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-25T12:34:28.879Z",
+              "WhenOpened": "2026-12-07T09:17:03.613Z",
               "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ProductService.cs",
+              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Services\\ProductService.cs",
+              "RelativeDocumentMoniker": "GroceryApi\\Services\\ProductService.cs",
+              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Services\\ProductService.cs",
+              "RelativeToolTip": "GroceryApi\\Services\\ProductService.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAAwEUAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:44:44.712Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AiController.cs",
+              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Controllers\\AiController.cs",
+              "RelativeDocumentMoniker": "GroceryApi\\Controllers\\AiController.cs",
+              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Controllers\\AiController.cs",
+              "RelativeToolTip": "GroceryApi\\Controllers\\AiController.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAcwAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T07:25:35.774Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "OllamaService.cs",
+              "DocumentMoniker": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Services\\OllamaService.cs",
+              "RelativeDocumentMoniker": "GroceryApi\\Services\\OllamaService.cs",
+              "ToolTip": "C:\\Coding Projects\\GroceryApi\\GroceryApi\\Services\\OllamaService.cs",
+              "RelativeToolTip": "GroceryApi\\Services\\OllamaService.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAA1wB0AAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T07:25:05.735Z",
               "OwnerCaption": "%2"
             }
           ]

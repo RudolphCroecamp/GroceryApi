@@ -1,5 +1,37 @@
 [
   {
+    "ContainingType": "GroceryApi.Controllers.AiController",
+    "Method": "Ask",
+    "RelativePath": "api/ai/ask",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "GroceryApi.Controllers.AiRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GroceryApi.Controllers.AiController",
+    "Method": "GroceryAssistant",
+    "RelativePath": "api/ai/grocery-assistant",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "GroceryApi.Controllers.AiRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "GroceryApi.Controllers.AuthController",
     "Method": "Login",
     "RelativePath": "api/Auth/login",
@@ -32,9 +64,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "GroceryApi.Controllers.BasketController",
-    "Method": "OptimizeBasket",
-    "RelativePath": "api/Basket/optimize",
+    "ContainingType": "GroceryApi.Controllers.BasketOptimizerController",
+    "Method": "GetBasketOptimization",
+    "RelativePath": "api/basket/optimize",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -43,19 +75,14 @@
         "Name": "deliveryFee",
         "Type": "System.Decimal",
         "IsRequired": false
+      },
+      {
+        "Name": "isPickup",
+        "Type": "System.Boolean",
+        "IsRequired": false
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "GroceryApi.DTOs.MultiStoreOptimizationResult",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
     "ContainingType": "GroceryApi.Controllers.CartController",
@@ -138,102 +165,103 @@
   {
     "ContainingType": "GroceryApi.Controllers.ProductsController",
     "Method": "GetProducts",
-    "RelativePath": "api/Products",
+    "RelativePath": "api/products",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "Query",
+        "Name": "query",
         "Type": "System.String",
         "IsRequired": false
       },
       {
-        "Name": "Source",
+        "Name": "category",
         "Type": "System.String",
         "IsRequired": false
       },
       {
-        "Name": "Category",
+        "Name": "subCategory",
         "Type": "System.String",
         "IsRequired": false
       },
       {
-        "Name": "OnSale",
+        "Name": "brand",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "source",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "minPrice",
+        "Type": "System.Nullable\u00601[[System.Decimal, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "maxPrice",
+        "Type": "System.Nullable\u00601[[System.Decimal, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "onSale",
         "Type": "System.Nullable\u00601[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
       },
       {
-        "Name": "MinPrice",
-        "Type": "System.Nullable\u00601[[System.Decimal, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "Name": "sortBy",
+        "Type": "System.String",
         "IsRequired": false
       },
       {
-        "Name": "MaxPrice",
-        "Type": "System.Nullable\u00601[[System.Decimal, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
-        "IsRequired": false
-      },
-      {
-        "Name": "PageNumber",
+        "Name": "pageNumber",
         "Type": "System.Int32",
         "IsRequired": false
       },
       {
-        "Name": "PageSize",
+        "Name": "pageSize",
         "Type": "System.Int32",
         "IsRequired": false
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "GroceryApi.DTOs.PagedResult\u00601[[GroceryApi.DTOs.ProductDto, GroceryApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
     "ContainingType": "GroceryApi.Controllers.ProductsController",
     "Method": "GetProductById",
-    "RelativePath": "api/Products/{source}/{sourceItemId}",
+    "RelativePath": "api/products/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "source",
-        "Type": "System.String",
-        "IsRequired": true
-      },
-      {
-        "Name": "sourceItemId",
-        "Type": "System.String",
+        "Name": "id",
+        "Type": "System.Guid",
         "IsRequired": true
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "GroceryApi.Entities.Product",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      },
-      {
-        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 404
-      }
-    ]
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GroceryApi.Controllers.ProductsController",
+    "Method": "GetBrands",
+    "RelativePath": "api/products/brands",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GroceryApi.Controllers.ProductsController",
+    "Method": "GetCategories",
+    "RelativePath": "api/products/categories",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
   }
 ]

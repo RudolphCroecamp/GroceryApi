@@ -13,8 +13,15 @@ import {
 } from 'lucide-react';
 import Toast from '../components/Toast';
 
-const API_BASE_URL = 'https://groceryapi-wclu.onrender.com/api/products';
-const CART_API_URL = 'https://groceryapi-wclu.onrender.com/api/cart';
+// const API_BASE_URL = 'https://groceryapi-wclu.onrender.com/api/products';
+// const CART_API_URL = 'https://groceryapi-wclu.onrender.com/api/cart';
+
+import API_BASE_URL_main from '../config';
+
+const API_BASE_URL = `${API_BASE_URL_main}/api/products`
+const CART_API_URL = `${API_BASE_URL_main}/api/cart`
+
+import GroceryAssistant from '../components/GroceryAssistant.jsx';
 
 // Retailer badge colors
 const STORE_COLORS = {
@@ -370,6 +377,9 @@ export default function ProductDetailPage() {
           </div>
         )}
       </div>
+
+      {/* Grocery AI Assistant */}
+      <GroceryAssistant productSearch={product.name} />
 
       {/* Toast Notifications */}
       <Toast

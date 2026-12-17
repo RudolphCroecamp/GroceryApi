@@ -4,6 +4,7 @@ import Header from './components/Header';
 import ProductComparisonPage from './pages/ProductComparisonPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import BasketOptimizerView from './components/BasketOptimizerView';
+import AIResultsPage from './pages/AIResultsPage.jsx';
 
 export default function App() {
   // Global Auth State
@@ -60,6 +61,7 @@ export default function App() {
             <Route path="/optimizer" element={<BasketOptimizerView token={token} />} />
             <Route path="/products/:source/:sourceItemId" element={<ProductDetailPage />} />
             <Route path="/products/:id" element={<ProductDetailPage />} />
+            <Route path="/ai-results" element={<AIResultsPage />} />
           </Routes>
         </div>
       </div>
