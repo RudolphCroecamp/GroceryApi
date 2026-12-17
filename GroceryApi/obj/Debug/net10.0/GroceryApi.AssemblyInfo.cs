@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GroceryApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+32a8280bcc6996194ee80601cbb535df3c0cc907")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1b15172ca63c7210db075fd94b47d7e9edfab65a")]
 [assembly: System.Reflection.AssemblyProductAttribute("GroceryApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GroceryApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
